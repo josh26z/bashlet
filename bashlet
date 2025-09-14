@@ -1,0 +1,70 @@
+#!/bin/bash
+
+TOOLKIT_DIR="$(dirname "$(realpath "$0")")"
+CONFIG_FILE="$TOOLKIT_DIR/config"
+HELPERS_FILE="$TOOLKIT_DIR/lib/helpers.sh"
+
+
+
+#load  config
+
+if [[ -f "$CONFIG_FILE" ]]; then
+    source "$CONFIG_FILE"
+fi
+if [[ -f "$HELPERS_FILE" ]]; then
+    source "$HELPERS_FILE"
+fi
+
+
+# functions  defs
+
+
+
+# help funct
+
+
+function show_help() {
+    echo "	Bashlet - Your everyday terminal companion"
+    echo ""
+    echo "	    Usage: toolkit [COMMAND] [OPTIONS]"
+    echo ""
+    echo "	    Commands:"
+    echo "		  dashboard       Show personal dashboard with time, weather, todos"
+    echo "		  notes           Manage quick notes (-l list, -s search, -c clear)"
+    echo "		  time-tracker    Start/stop time tracking (start, stop, status)"
+    echo "		  tidy-downloads  Organize Downloads folder by file type"
+    echo "		  butler          Smart file moving with learned rules"
+    echo "		  meeting-prep    Generate meeting note templates"
+    echo "		  system-health   Show system status overview"
+    echo "		  findthat        User-friendly file and content search"
+    echo "		  decide          Random choice maker and decision helper"
+    echo ""
+    echo "	    Run 'toolkit [COMMAND] --help' for command-specific help."
+}
+
+
+
+# sub funct calls
+
+
+COMMAND="$1"
+
+if [[ -z "$COMMAND" ]]; then
+    show_help
+    exit 0
+fi
+
+
+MODULE_FILE="$TOOLKIT_DIR/modules/$COMMAND"
+if [[ ! -f "$MODULE_FILE" ]]; then
+    log_error "Unknown command: $COMMAND"
+    show_help
+    exit 1
+fi
+
+
+source "$MODULE_FILE"
+shift 1 
+${COMMAND}_main "$@"
+
+

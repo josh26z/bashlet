@@ -1,0 +1,24 @@
+#file paths
+
+dwld_dir=$HOME/Downloads
+notes_dir=$HOME/Documents/Notes
+todo_file=$HOME/todo.txt
+
+
+#personalization
+weathloc="Kolkata,in"
+def_editor="nano"
+
+
+#beh
+confirm_del=true
+log_level="INFO"  # DEBUG,INFO,WARN, ERROR
+
+
+
+#COLORS
+
+succ="32" #green
+errr="31" #red
+info="36" #cyan
+warn="33" #yellow
