@@ -1,24 +1,25 @@
 #file paths
 
-dwld_dir=$HOME/Downloads
-notes_dir=$HOME/Documents/Notes
-todo_file=$HOME/todo.txt
 
+DOWNLOADS_DIR="$HOME/Downloads"
+NOTES_DIR="$HOME/Documents/Notes"
+TODO_FILE="$HOME/todo.txt"
 
 #personalization
 weathloc="Kolkata,in"
-def_editor="nano"
+DEFAULT_EDITOR="nano"
 
 
 #beh
-confirm_del=true
-log_level="INFO"  # DEBUG,INFO,WARN, ERROR
+
+CONFIRM_DELETIONS=true
+LOG_LEVEL="INFO"  # DEBUG, INFO, WARN, ERROR
 
 
 
 #COLORS
 
-succ="32" #green
-errr="31" #red
-info="36" #cyan
-warn="33" #yellow
+COLOR_SUCCESS="32"  # Green
+COLOR_ERROR="31"    # Red
+COLOR_INFO="36"     # Cyan
+COLOR_WARNING="33"  # Yellow
